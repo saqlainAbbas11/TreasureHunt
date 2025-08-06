@@ -1,0 +1,356 @@
+:root {
+    --primary-color: #6a00f4;
+    --secondary-color: #00f4e1;
+    --danger-color: #f44e00;
+    --text-color: #ffffff;
+    --bg-color: #0a0a20;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Orbitron', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    overflow: hidden;
+    height: 100vh;
+    touch-action: manipulation;
+}
+
+.game-container {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* Star background animation */
+.stars, .stars2, .stars3 {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: transparent;
+}
+
+.stars {
+    background-image: radial-gradient(1px 1px at 20px 30px, white, rgba(0,0,0,0));
+    background-size: 100px 100px;
+    animation: starsAnim 50s linear infinite;
+}
+
+.stars2 {
+    background-image: radial-gradient(1px 1px at 50px 80px, var(--secondary-color), rgba(0,0,0,0));
+    background-size: 150px 150px;
+    animation: starsAnim 80s linear infinite;
+}
+
+.stars3 {
+    background-image: radial-gradient(1px 1px at 90px 10px, var(--primary-color), rgba(0,0,0,0));
+    background-size: 200px 200px;
+    animation: starsAnim 120s linear infinite;
+}
+
+@keyframes starsAnim {
+    from { transform: translateY(0); }
+    to { transform: translateY(-200px); }
+}
+
+/* Game header */
+.game-header {
+    position: absolute;
+    top: 20px;
+    width: 90%;
+    left: 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 10;
+}
+
+.score-display {
+    font-size: 1.5rem;
+    font-weight: bold;
+    text-shadow: 0 0 10px var(--secondary-color);
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.score-display .multiplier {
+    font-size: 1rem;
+    color: var(--secondary-color);
+    background: rgba(0,0,0,0.5);
+    padding: 3px 8px;
+    border-radius: 10px;
+    border: 1px solid var(--secondary-color);
+}
+
+.health-bar {
+    width: 200px;
+    height: 20px;
+    background: rgba(255,255,255,0.2);
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid var(--text-color);
+}
+
+.health-fill {
+    height: 100%;
+    width: 100%;
+    background: linear-gradient(to right, var(--danger-color), #ffcc00);
+    transition: width 0.3s ease;
+}
+
+.powerups {
+    display: flex;
+    gap: 10px;
+}
+
+.powerup-icon {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
+    position: relative;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.powerup-icon::after {
+    content: attr(title);
+    position: absolute;
+    bottom: -25px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 0.6rem;
+    white-space: nowrap;
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.powerup-icon:hover::after {
+    opacity: 1;
+}
+
+.powerup-icon:active {
+    transform: scale(0.9);
+}
+
+.shield {
+    background-color: rgba(0, 244, 225, 0.3);
+    border: 2px solid var(--secondary-color);
+}
+
+.magnet {
+    background-color: rgba(106, 0, 244, 0.3);
+    border: 2px solid var(--primary-color);
+}
+
+.bomb {
+    background-color: rgba(244, 78, 0, 0.3);
+    border: 2px solid var(--danger-color);
+}
+
+/* Player ship */
+.player-ship {
+    position: absolute;
+    width: 50px;
+    height: 50px;
+    background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="%236a00f4" d="M12,2L4,12L12,22L20,12L12,2Z"/><path fill="%2300f4e1" d="M12,6L8,12L12,18L16,12L12,6Z"/></svg>') no-repeat center;
+    background-size: contain;
+    z-index: 5;
+    transition: transform 0.1s ease-out;
+    filter: drop-shadow(0 0 5px var(--secondary-color));
+}
+
+/* Game elements */
+.treasure {
+    position: absolute;
+    width: 30px;
+    height: 30px;
+    background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="%23ffcc00" d="M12,1L8,5H5V8L1,12L5,16V19H8L12,23L16,19H19V16L23,12L19,8V5H16L12,1Z"/></svg>') no-repeat center;
+    background-size: contain;
+    z-index: 3;
+    animation: float 2s ease-in-out infinite;
+}
+
+.asteroid {
+    position: absolute;
+    border-radius: 50%;
+    background: linear-gradient(45deg, #333, #666);
+    z-index: 2;
+}
+
+.enemy {
+    position: absolute;
+    width: 40px;
+    height: 40px;
+    background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="%23f44e00" d="M12,2L2,7V17L12,22L22,17V7L12,2Z"/></svg>') no-repeat center;
+    background-size: contain;
+    z-index: 4;
+}
+
+.powerup {
+    position: absolute;
+    width: 25px;
+    height: 25px;
+    border-radius: 50%;
+    z-index: 3;
+    animation: pulse 1.5s infinite;
+}
+
+.powerup.shield {
+    background-color: var(--secondary-color);
+    box-shadow: 0 0 10px var(--secondary-color);
+}
+
+.powerup.magnet {
+    background-color: var(--primary-color);
+    box-shadow: 0 0 10px var(--primary-color);
+}
+
+.powerup.bomb {
+    background-color: var(--danger-color);
+    box-shadow: 0 0 10px var(--danger-color);
+}
+
+/* Animations */
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+}
+
+/* Game menus */
+.game-menu {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(10, 10, 32, 0.9);
+    border: 2px solid var(--secondary-color);
+    border-radius: 10px;
+    padding: 30px;
+    text-align: center;
+    z-index: 20;
+    max-width: 90%;
+    width: 500px;
+    box-shadow: 0 0 20px rgba(0, 244, 225, 0.5);
+}
+
+.game-menu h1 {
+    color: var(--secondary-color);
+    margin-bottom: 20px;
+    font-size: 2rem;
+    text-shadow: 0 0 10px var(--secondary-color);
+}
+
+.game-menu p {
+    margin-bottom: 15px;
+    line-height: 1.5;
+}
+
+.btn {
+    background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1rem;
+    border-radius: 25px;
+    cursor: pointer;
+    margin: 10px 5px;
+    transition: all 0.3s;
+    box-shadow: 0 0 10px rgba(106, 0, 244, 0.5);
+}
+
+.btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 15px rgba(0, 244, 225, 0.7);
+}
+
+.btn:active {
+    transform: scale(0.98);
+}
+
+.hidden {
+    display: none;
+}
+
+.controls {
+    margin-top: 20px;
+    font-size: 0.9rem;
+    text-align: left;
+    background: rgba(0,0,0,0.3);
+    padding: 15px;
+    border-radius: 5px;
+}
+
+.controls p {
+    margin-bottom: 8px;
+}
+
+/* Level up animation */
+.level-up-animation {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 15;
+    pointer-events: none;
+}
+
+.level-up-text {
+    color: var(--secondary-color);
+    font-size: 3rem;
+    font-weight: bold;
+    text-shadow: 0 0 10px var(--primary-color);
+    animation: levelUp 1.5s ease-out;
+    opacity: 0;
+}
+
+@keyframes levelUp {
+    0% { transform: scale(0.5); opacity: 0; }
+    20% { transform: scale(1.2); opacity: 1; }
+    40% { transform: scale(1); }
+    80% { opacity: 1; }
+    100% { transform: scale(1.5); opacity: 0; }
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    .game-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+    
+    .health-bar {
+        width: 150px;
+    }
+    
+    .game-menu {
+        width: 90%;
+        padding: 20px;
+    }
+    
+    .game-menu h1 {
+        font-size: 1.5rem;
+    }
+    
+    .btn {
+        padding: 10px 20px;
+    }
+}

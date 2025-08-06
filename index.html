@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cosmic Treasure Hunter</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Press+Start+2P&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="game-container">
+        <div class="stars"></div>
+        <div class="stars2"></div>
+        <div class="stars3"></div>
+        
+        <div class="game-header">
+            <div class="score-display">
+                <span class="score">0</span>
+                <span class="multiplier">x1</span>
+            </div>
+            <div class="health-bar">
+                <div class="health-fill"></div>
+            </div>
+            <div class="powerups">
+                <div class="powerup-icon shield" title="Shield (0)"></div>
+                <div class="powerup-icon magnet" title="Treasure Magnet (0)"></div>
+                <div class="powerup-icon bomb" title="Space Bomb (0)"></div>
+            </div>
+        </div>
+        
+        <div class="player-ship"></div>
+        
+        <div class="game-menu start-menu">
+            <h1>Cosmic Treasure Hunter</h1>
+            <p>Navigate through asteroid fields to collect cosmic treasures</p>
+            <p>Avoid space pirates and use powerups wisely</p>
+            <button class="btn start-btn">Start Mission</button>
+            <div class="controls">
+                <p><strong>Controls:</strong></p>
+                <p>Mouse/Touch: Move your ship</p>
+                <p>Click/Tap: Activate powerup</p>
+                <p>Collect 10 treasures to level up!</p>
+            </div>
+        </div>
+        
+        <div class="game-menu pause-menu hidden">
+            <h1>Mission Paused</h1>
+            <button class="btn resume-btn">Resume Mission</button>
+            <button class="btn restart-btn">Restart Mission</button>
+        </div>
+        
+        <div class="game-menu game-over-menu hidden">
+            <h1>Mission Failed</h1>
+            <p class="final-score">Your Score: 0</p>
+            <p class="high-score">High Score: 0</p>
+            <button class="btn restart-btn">Try Again</button>
+        </div>
+        
+        <div class="level-up-animation hidden">
+            <div class="level-up-text">LEVEL UP!</div>
+        </div>
+    </div>
+    
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="game.js"></script>
+</body>
+</html>
